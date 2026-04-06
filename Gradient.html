@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gradient Examples</title>
+<style>
+
+body{
+    font-family: Arial;
+    text-align: center;
+}
+
+/* common box style */
+.box{
+    width: 300px;
+    height: 200px;
+    margin: 20px auto;
+    border: 2px solid black;
+}
+
+/* 1. Linear Gradient */
+.linear{
+    background: linear-gradient(to right, red, yellow, green);
+}
+
+/* 2. Radial Gradient */
+.radial{
+    background: radial-gradient(circle, yellow, orange, red);
+}
+
+/* 3. Conic Gradient */
+.conic{
+    background: conic-gradient(red, yellow, green, blue, purple);
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Linear Gradient</h2>
+<div class="box linear"></div>
+
+<h2>Radial Gradient</h2>
+<div class="box radial"></div>
+
+<h2>Conic Gradient</h2>
+<div class="box conic"></div>
+
+</body>
+</html>

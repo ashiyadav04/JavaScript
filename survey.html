@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chai vs Coffee Survey</title>
+
+    <style>
+        /* 🌈 Page Theme */
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #c79081, #dfa579);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        /* 🧾 Survey Card */
+        .survey-box {
+            background: #fffaf5;
+            padding: 25px;
+            max-width: 480px;
+            margin: auto;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease;
+        }
+
+        h2 {
+            text-align: center;
+            color: #6f4e37;
+            margin-bottom: 20px;
+        }
+
+        /* 📝 Inputs */
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #6f4e37;
+            box-shadow: 0 0 5px rgba(111, 78, 55, 0.5);
+        }
+
+        /* ☕ Options */
+        p {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="radio"] {
+            accent-color: #6f4e37;
+            margin-right: 6px;
+        }
+
+        /* 🔘 Button */
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: linear-gradient(135deg, #6f4e37, #b87333);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* 📊 Result Box */
+        .result {
+            margin-top: 20px;
+            background: #fff3e6;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #6f4e37;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ✨ Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="survey-box">
+    <h2>☕ Chai vs Coffee Survey</h2>
+
+    <form onsubmit="submitSurvey(event)">
+        <label>Your Name</label>
+        <input type="text" id="name" required>
+
+        <p>1. What do you prefer?</p>
+        <input type="radio" name="drink" value="chai" required> Chai 🍵<br>
+        <input type="radio" name="drink" value="coffee"> Coffee ☕<br>
+        <input type="radio" name="drink" value="other"> Other 🥤
+
+        <p>2. How often do you drink it?</p>
+        <select id="frequency" required>
+            <option value="">Select</option>
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Occasionally</option>
+        </select>
+
+        <p>3. Rate your favorite drink</p>
+        <input type="radio" name="rating" value="1" required> ⭐
+        <input type="radio" name="rating" value="2"> ⭐⭐
+        <input type="radio" name="rating" value="3"> ⭐⭐⭐
+        <input type="radio" name="rating" value="4"> ⭐⭐⭐⭐
+        <input type="radio" name="rating" value="5"> ⭐⭐⭐⭐⭐
+
+        <p>4. Any feedback?</p>
+        <textarea id="feedback" rows="3" placeholder="Your thoughts..."></textarea>
+
+        <button type="submit">Submit Survey</button>
+    </form>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+let chaiCount = 0;
+let coffeeCount = 0;
+let otherCount = 0;
+
+function submitSurvey(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const choice = document.querySelector('input[name="drink"]:checked').value;
+    const frequency = document.getElementById("frequency").value;
+    const rating = document.querySelector('input[name="rating"]:checked').value;
+    const feedback = document.getElementById("feedback").value;
+
+    if (choice === "chai") chaiCount++;
+    else if (choice === "coffee") coffeeCount++;
+    else otherCount++;
+
+    document.getElementById("result").innerHTML = `
+        🙌 Thanks <b>${name}</b>!<br><br>
+        📊 Results:<br>
+        Chai 🍵: ${chaiCount}<br>
+        Coffee ☕: ${coffeeCount}<br>
+        Other 🥤: ${otherCount}<br><br>
+        📝 Frequency: ${frequency}<br>
+        ⭐ Rating: ${rating}<br>
+        💬 Feedback: ${feedback || "No feedback"}
+    `;
+}
+</script>
+
+</body>
+</html>
